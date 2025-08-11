@@ -1,0 +1,15 @@
+{% extends 'index.html' %}
+
+{% block contenido_cuerpo %}
+<p>
+<br><br>
+<h4 style="text-align: center;" class="titulo-Principal">Modificar Articulo</h4>
+
+<div class="login-container">
+	<form method="POST" enctype="multipart/form-data">{% csrf_token %}
+		{{form.as_p}}
+		<button type="submit" class="btn-confirmar">Modificar</button>
+	</form>
+</div>
+</p>
+{% endblock contenido_cuerpo %}

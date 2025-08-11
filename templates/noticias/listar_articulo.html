@@ -1,0 +1,36 @@
+{% extends 'index.html' %}
+
+
+{% block contenido_cuerpo %}
+    <br><br><br>
+    <h1 class="titulo-Principal">Portal Principal de Noticias</h1>
+    <br> <br><br><br><br><br>
+
+    <div>Ordenar noticias por:
+        <a href="{% url 'noticias:filtro_qom' %}?orden=dsc" style="margin-right: 15px;">Nuevas</a>
+        <a href="{% url 'noticias:filtro_qom' %}?orden=asc">Antiguas</a>
+    </div>
+    
+        <div class="contenedor-articulos">
+        {% for p in articulo %}
+            <div class="articulo">
+                <h2 class="titulo-Principal">{{p.titulo}}</h2>
+                <a href="{% url 'noticias:path_detalle_articulo' p.pk %}">
+                    <img src="{{p.imagen.url}}" alt="{{p.titulo}}">
+                </a>
+                <div class="opciones">
+                    {% if user.is_staff %}
+                        <a href="{% url 'noticias:path_modificar_articulo' p.pk %}"class="btn-modificar">Modificar</a>
+                        <a href="{% url 'noticias:path_borrar_articulo' p.pk %} " class="btn-borrar">Borrar</a>
+                    {% endif %}   
+                </div>
+                <br>
+                <h4>{{ p.fecha_publicacion|date:"d/m/Y" }}</h4>
+            </div>
+        {% endfor %}
+        </div>
+{% endblock contenido_cuerpo %}
+
+
+
+
